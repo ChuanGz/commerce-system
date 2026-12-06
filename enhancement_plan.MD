@@ -7,9 +7,11 @@ commerce outcome before considering event-driven expansion.
 
 ## Current evidence and gap
 
-The repository has a restrained evolution roadmap and sound ownership rules, but
-no stack decision, executable application, domain state model, or operational
-evidence. The immediate goal is a thin modular-monolith checkout slice.
+The stack is chosen (ADR 0001) and a runnable .NET 8/SQLite API exists with
+idempotent checkout, an operator timeline, and a recovery runbook. Eight tests
+pass at the baseline. Most failure scenarios, the full module set, and
+operational evidence are still missing; see `docs/contracts/v1.md` for the gap
+map and target contract.
 
 ## Enhancement sequence
 
@@ -66,7 +68,7 @@ coexistence plan, rollback, and stop condition. Otherwise it remains deferred.
 
 | Measure | Target |
 |---|---|
-| Critical checkout failure scenarios passing | 6 of 6 |
+| Critical checkout failure scenarios passing | 6 of 6 (target; not yet met) |
 | Cross-module table writes | 0 |
 | Customer intent to durable outcome trace coverage | 100% |
 | Restore and rollback exercises | 1 each |

@@ -4,9 +4,11 @@ A reference e-commerce system for studying architecture evolution from a modular
 
 ## Status
 
-Milestone 0 is complete. The walking skeleton now provides a migrated SQLite
-database, database-backed health check, correlation IDs, OpenAPI, and a versioned
-product query. Checkout mutation and failure evidence remain the next gate.
+The stack is chosen (.NET 8, EF Core, SQLite; Angular storefront planned, see
+[ADR 0001](docs/decisions/0001-implementation-stack.md)). A runnable API exists with
+health, correlation IDs, OpenAPI, a product query, durable idempotent checkout, and an
+operator timeline. The sprint scope and API contract are in
+[docs/contracts/v1.md](docs/contracts/v1.md).
 
 ## Architecture direction
 
@@ -17,7 +19,7 @@ The event bus is an evolution step, not a default requirement. Version 1 must ex
 
 ## Scope
 
-The reference system covers the core commerce flow: catalog, pricing, inventory, cart, ordering, payment coordination, fulfillment, and customer notifications. It documents module responsibilities and cross-module contracts without selecting a programming language, framework, database, broker, or cloud provider before those decisions are evidenced.
+The reference system covers the core commerce flow: catalog, pricing, inventory, cart, ordering, payment coordination, fulfillment, and customer notifications. It documents module responsibilities and cross-module contracts. The implementation stack is recorded in ADR 0001; broker and cloud provider choices remain deferred until evidenced.
 
 ## Start here
 
@@ -26,6 +28,7 @@ The reference system covers the core commerce flow: catalog, pricing, inventory,
 - [Delivery plan](PLAN.md)
 - [Architecture diagrams](docs/diagrams.md)
 - [Domain baseline](docs/domain-baseline.md)
+- [Commerce contract v1](docs/contracts/v1.md)
 - [Implementation stack decision](docs/decisions/0001-implementation-stack.md)
 - [Checkout recovery runbook](docs/runbooks/checkout-recovery.md)
 - [Contributing](CONTRIBUTING.md)
