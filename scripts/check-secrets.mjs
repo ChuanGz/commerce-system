@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { root, webDir } from './lib.mjs';
 
-const TEST_KEY_LITERAL = 'operator-test-key-7f3a';
+const TEST_KEY_LITERAL = ['operator-test', 'key', '7f3a'].join('-');
 const FIXED_NEEDLES = ['x-operator-key', 'commerce__operatorkey'];
 
 function* walk(dir) {

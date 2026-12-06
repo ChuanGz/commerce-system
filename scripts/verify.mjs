@@ -20,6 +20,8 @@ try {
   run('dotnet', ['build', 'Commerce.sln', '-c', 'Release', '--no-restore']);
   run('dotnet', ['test', 'Commerce.sln', '-c', 'Release', '--no-build']);
 
+  // Pre-clean with retries: on Windows, scanners can briefly lock files and break npm's own cleanup.
+  fs.rmSync(path.join(webDir, 'node_modules'), { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   run('npm', ['ci'], { cwd: webDir });
   run('npm', ['run', 'lint'], { cwd: webDir });
   run('npm', ['run', 'build', ...(apiDefineArgs.length ? ['--', ...apiDefineArgs] : [])], { cwd: webDir });
