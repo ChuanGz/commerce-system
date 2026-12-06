@@ -34,32 +34,51 @@ The reference system covers the core commerce flow: catalog, pricing, inventory,
 - [Contributing](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
-## Run locally
+## Prerequisites
 
-Requires the .NET 8 SDK.
+- .NET 8 SDK
+- Node 22 and npm
+- Playwright Chromium, installed once: `cd web && npm ci && npx playwright install chromium`
+
+## Verify
 
 ```bash
-dotnet tool restore
-Commerce__ApiKey='replace-with-a-local-secret' \
-  dotnet run --project src/Commerce.Api
+node scripts/verify.mjs
 ```
 
-The application applies its migration, seeds one reference product, and exposes:
+This single command runs, in order: restore and build, `dotnet test`, the Angular checks
+(`npm ci`, lint, build), startup of the API (`http://127.0.0.1:5080`) and the storefront
+(`http://127.0.0.1:4200`), the headless Playwright smoke test, and a secret scan of the
+built bundle and the trace. It exits 0 on success and non-zero on any failing step. It uses
+a random operator key and a temporary SQLite file, and it leaves no tracked changes.
+CI runs the same command. If port 5080 or 4200 is busy it exits 2 and names the port. To use another API port, set `COMMERCE_API_PORT` (for example `5085`); the default stays 5080.
 
-- `GET /health`
+## Run locally
+
+```bash
+node scripts/start.mjs
+```
+
+Starts the API and the storefront, or exits 2 with `Port <n> is already in use` and starts
+nothing. Set `Commerce__ApiKey` for the legacy checkout routes and `Commerce__OperatorKey`
+for `GET /api/operator/orders` (`X-Operator-Key` header: 401 if missing or if no key is
+configured, 403 if wrong). Neither has a default value.
+
+The API exposes:
+
+- `GET /health` (always returns `X-Correlation-Id`)
 - `GET /api/products/9d67986b-9500-4527-858a-3118d1ac6a90`
 - `POST /api/checkouts` with `Idempotency-Key` and `X-API-Key` headers
 - `GET /api/orders/{orderId}/timeline` with an `X-API-Key` header
+- `GET /api/operator/orders` with an `X-Operator-Key` header
 - `/swagger`
 
-Run the evidence suite with:
+The local SQLite files are disposable and excluded from version control.
 
-```bash
-dotnet test Commerce.sln
-```
+## Accepted gap
 
-The local `commerce.db` file is disposable reference data and is excluded from
-version control.
+Payments use a deterministic local adapter behind `IPaymentProvider`. No external
+third-party payment sandbox is used in this public demo (decision D5).
 
 ## License
 
