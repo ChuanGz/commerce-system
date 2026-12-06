@@ -21,6 +21,10 @@ Order states are `PendingPayment`, `Confirmed`, `PaymentUncertain`, and
 `Confirmed` or `PaymentUncertain` outcome. Uncertainty is retained for operator
 reconciliation; it is never silently treated as failure or success.
 
+> Migration note: contract v1 (`docs/contracts/v1.md`) supersedes this 4-state
+> enum. `Confirmed` becomes `Paid`, and `Preparing`, `Shipped`, `Expired`, and
+> `PaymentFailed` are added.
+
 ## Invariants
 
 1. One checkout intent creates at most one order.

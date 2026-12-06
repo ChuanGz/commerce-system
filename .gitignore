@@ -5,3 +5,11 @@
 *.db-wal
 backups/
 .DS_Store
+node_modules/
+web/dist/
+web/.angular/
+web/test-results/
+web/playwright-report/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
