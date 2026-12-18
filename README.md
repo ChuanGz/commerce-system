@@ -83,3 +83,8 @@ third-party payment sandbox is used in this public demo (decision D5).
 ## License
 
 Licensed under the [MIT License](LICENSE).
+
+## Verification & Milestones
+
+- Run the repository verification script before opening a pull request to validate module boundaries, build health, and secret-scanning checks.
+- Track active implementation milestones and acceptance criteria in `PLAN.md`, `ROADMAP.md`, and open `ECOM-*` GitHub issues.
